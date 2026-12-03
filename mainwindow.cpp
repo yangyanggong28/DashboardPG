@@ -11,6 +11,8 @@ MainWindow::MainWindow(QWidget *parent)
 
 MainWindow::~MainWindow() { delete ui; }
 
+// Necessary to append new row to the table, instead of
+// insert all info everytime?
 void MainWindow::updateTable() {
   ui->m_outputTable->setRowCount(m_studentList.size());
   int row = 0, column = 0, index = 0;
@@ -31,30 +33,21 @@ void MainWindow::updateTable() {
   }
 }
 
-void MainWindow::updateBrowser() {
-  QTextCursor cursor = ui->m_outputTextBrowser->textCursor();
-  qDebug() << "Old cursor position: " << cursor.position() << Qt::endl;
-  // Way 1: move down cursor
-  // bool moveDown = cursor.movePosition(QTextCursor::NextRow);
-  // if (moveDown) {
-  //   qDebug() << "New cursor position: " << cursor.position();
-  //   ui->m_outputTextBrowser->setTextCursor(cursor);
-  // }
+void MainWindow::updateBrowser(const QString &newStudentRow) {
 
-  // Way 2: set cursor position explicitly
-  // cursor.setPosition(
-  //     cursor.position() * 2,
-  //     QTextCursor::KeepAnchor); // Still not succeed to move down 1 row
-  // qDebug() << "New cursor position: " << cursor.position();
+  QString current = ui->m_outputTextBrowser->toPlainText();
 
   ui->m_outputTextBrowser->clear();
-  ui->m_outputTextBrowser->append(getAllStudentInfo(
-      m_studentList)); // Need to adjust to only append the new row
+  ui->m_outputTextBrowser->append("\n" + current + newStudentRow);
 }
 
 void MainWindow::addStudent(const QString name, const quint8 age) {
   qDebug() << "Student " << name << "age " << age << "is adding";
   m_studentList.append(StudentData(name, age));
+}
+
+void MainWindow::addStudent(const StudentData &newStudent) {
+  m_studentList.append(newStudent);
 }
 
 QString
@@ -84,8 +77,12 @@ void MainWindow::on_m_addBtn_clicked() {
                             "Age should be between 0 to 100"),
                          QMessageBox::Ok);
   else {
-    addStudent(name, age);
+    StudentData newStudent = StudentData(name, age);
+    addStudent(newStudent);
+    QString newStudentRow = QString::number(m_studentList.size()) + "\t" +
+                            newStudent.Name() + "\t" +
+                            QString::number(newStudent.Age()) + "\n";
     updateTable();
-    updateBrowser();
+    updateBrowser(newStudentRow);
   }
 }

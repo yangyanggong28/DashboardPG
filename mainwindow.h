@@ -18,8 +18,9 @@ public:
   explicit MainWindow(QWidget *parent = nullptr);
   ~MainWindow() override;
   void updateTable();
-  void updateBrowser();
+  void updateBrowser(const QString &newStudentRow);
   void addStudent(const QString name, const quint8 age);
+  void addStudent(const StudentData &newStudent);
 
 private slots:
   void on_m_addBtn_clicked();
