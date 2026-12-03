@@ -8,10 +8,12 @@ CONFIG += c++17
 
 SOURCES += \
     main.cpp \
-    mainwindow.cpp
+    mainwindow.cpp \
+    studentdata.cpp
 
 HEADERS += \
-    mainwindow.h
+    mainwindow.h \
+    studentdata.h
 
 FORMS += \
     mainwindow.ui
